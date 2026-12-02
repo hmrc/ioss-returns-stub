@@ -66,6 +66,7 @@ object StubData {
   private val twoYearsAgoTenMonths = getEtmpStringFromDate(LocalDate.now().minusYears(2).minusMonths(10))
 
   private val lastYearShort = LocalDate.now().minusYears(1).toString.substring(2, 4)
+  private val twoYearsAgoShort = LocalDate.now().minusYears(2).toString.substring(2, 4)
 
 
   val items = Seq(
@@ -118,8 +119,8 @@ object StubData {
     FinancialTransaction(
       chargeType = Some("G Ret FR EU-OMS"),
       mainType = None,
-      taxPeriodFrom = Some(firstDayForNovember),
-      taxPeriodTo = Some(lastDayForNovember),
+      taxPeriodFrom = Some(LocalDate.now().minusYears(1).withMonth(11).withDayOfMonth(1)),
+      taxPeriodTo = Some(LocalDate.now().minusYears(1).withMonth(11).withDayOfMonth(30)),
       originalAmount = Some(BigDecimal(1500)),
       outstandingAmount = Some(BigDecimal(0)),
       clearedAmount = Some(BigDecimal(1500)),
@@ -538,15 +539,15 @@ object StubData {
     obligationDetails = Seq(
       EtmpObligationDetails(
         status = EtmpObligationsFulfilmentStatus.Fulfilled,
-        periodKey = "23AJ"
+        periodKey = s"${twoYearsAgoShort}AJ"
       ),
       EtmpObligationDetails(
         status = EtmpObligationsFulfilmentStatus.Fulfilled,
-        periodKey = "23AK"
+        periodKey = s"${twoYearsAgoShort}AK"
       ),
       EtmpObligationDetails(
         status = EtmpObligationsFulfilmentStatus.Fulfilled,
-        periodKey = "23AL"
+        periodKey = s"${twoYearsAgoShort}AL"
       )
     )
   )))
@@ -1291,11 +1292,11 @@ object StubData {
     obligationDetails = Seq(
       EtmpObligationDetails(
         status = EtmpObligationsFulfilmentStatus.Fulfilled,
-        periodKey = "23AK"
+        periodKey = s"${lastYearShort}AK"
       ),
       EtmpObligationDetails(
         status = EtmpObligationsFulfilmentStatus.Open,
-        periodKey = "23AL"
+        periodKey = s"${lastYearShort}AL"
       )
     )
   )))

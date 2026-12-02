@@ -40,6 +40,7 @@ class EtmpController @Inject()(
   implicit val ec: ExecutionContext = cc.executionContext
 
   val lastYear = LocalDate.now().minusYears(1).toString.substring(2, 4)
+  val twoYearsAgo = LocalDate.now().minusYears(2).toString.substring(2, 4)
 
   def getVatReturn(iossNumber: String, period: String): Action[AnyContent] = Action.async { implicit request =>
     logger.info(s"Here's the request: ${request} ${request.headers} ${request.body}")
@@ -54,9 +55,9 @@ class EtmpController @Inject()(
         case ("IM9009955555", _) => salesToEuNoCorrectionsReturnPartial(iossNumber, "24AB", LocalDate.of(2024, 2, 1), LocalDate.of(2024, 2, 11))
         case ("IM9005555555", _) => salesToEuWithPositiveCorrectionsReturn(iossNumber, period)
         case ("IM9006666666", _) => noSalesToEuWithPositiveAndNegativeCorrectionsReturn(iossNumber, period)
-        case ("IM9001233211", "23AJ") => correctionsScenarioOctoberReturn
-        case ("IM9001233211", "23AK") => correctionsScenarioNovemberReturn
-        case ("IM9001233211", "23AL") => correctionsScenarioDecemberReturn
+        case ("IM9001233211", s"${twoYearsAgo}AJ") => correctionsScenarioOctoberReturn
+        case ("IM9001233211", s"${twoYearsAgo}AK") => correctionsScenarioNovemberReturn
+        case ("IM9001233211", s"${twoYearsAgo}AL") => correctionsScenarioDecemberReturn
         case ("IM9001236667", "24AL") => December2024Returns
         case ("IM9001236667", "25AA") => January2025Returns
         case ("IM9001001001", "24AL") => NetpDecember2024
@@ -145,8 +146,8 @@ class EtmpController @Inject()(
           case ("IM9001234567", "DE", s"${lastYear}AK") => BigDecimal(2469.13)
           case ("IM9001234567", "FR", s"${lastYear}AJ") => BigDecimal(1397.30)
           case ("IM9001234567", "FR", s"${lastYear}AK") => BigDecimal(2397.30)
-          case ("IM9001233211", "DE", "23AJ") => BigDecimal(3500.00)
-          case ("IM9001233211", "FR", "23AJ") => BigDecimal(4500.00)
+          case ("IM9001233211", "DE", s"${twoYearsAgo}AJ") => BigDecimal(3500.00)
+          case ("IM9001233211", "FR", s"${twoYearsAgo}AJ") => BigDecimal(4500.00)
           case ("IM9001234569", "DE", StubData.novemberLastYear) => BigDecimal(2469.13)
           case ("IM9001234569", "FR", StubData.decemberTwoYearsAgo) => BigDecimal(2397.30)
           case _ => BigDecimal(0)
