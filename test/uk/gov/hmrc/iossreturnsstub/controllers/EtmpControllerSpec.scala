@@ -34,15 +34,18 @@ import java.util.{Locale, UUID}
 
 class EtmpControllerSpec extends AnyFreeSpec with Matchers {
 
+  private val stubClock: Clock = Clock.fixed(LocalDate.now.atStartOfDay(ZoneId.systemDefault).toInstant, ZoneId.systemDefault)
+
   private val iossNumber = "IM9001234567"
-  private val period = Period(2023, Month.NOVEMBER)
   private val country: String = "DE"
+  private val lastYear = LocalDate.now(stubClock).minusYears(1).getYear
+  private val lastYearShort = LocalDate.now(stubClock).minusYears(1).toString.substring(2, 4)
+  private val period = Period(lastYear, Month.NOVEMBER)
 
   private val dateTimeFormatter = DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss z")
     .withLocale(Locale.ENGLISH)
     .withZone(ZoneId.of("GMT"))
   private val fakeRequest = FakeRequest(POST, routes.EtmpController.getVatReturn(iossNumber, period.toEtmpPeriodString).url)
-  private val stubClock: Clock = Clock.fixed(LocalDate.now.atStartOfDay(ZoneId.systemDefault).toInstant, ZoneId.systemDefault)
   private val jsonSchemaHelper = new JsonSchemaHelper(stubClock)
   private val controller = new EtmpController(Helpers.stubControllerComponents(), jsonSchemaHelper)
   private val validHeaders: Seq[(String, String)] = Seq(
@@ -59,11 +62,11 @@ class EtmpControllerSpec extends AnyFreeSpec with Matchers {
     "Return OK when valid" in {
 
       val vatReturn = EtmpVatReturn(
-        returnReference = s"XI/IM9001234567/2023.M11",
+        returnReference = s"XI/IM9001234567/$lastYear.M11",
         returnVersion = LocalDateTime.of(2024, 1, 2, 0, 0, 0),
-        periodKey = "23AK",
-        returnPeriodFrom = LocalDate.of(2023, 11, 1),
-        returnPeriodTo = LocalDate.of(2023, 11, 30),
+        periodKey = s"${lastYearShort}AK",
+        returnPeriodFrom = LocalDate.of(lastYear, 11, 1),
+        returnPeriodTo = LocalDate.of(lastYear, 11, 30),
         goodsSupplied = Seq(
           EtmpVatReturnGoodsSupplied(
             msOfConsumption = "FR",
@@ -77,17 +80,17 @@ class EtmpControllerSpec extends AnyFreeSpec with Matchers {
         totalVATAmountPayableAllSpplied = BigDecimal(4866.43),
         correctionPreviousVATReturn = Seq(
           EtmpVatReturnCorrection(
-            periodKey = "23AJ",
-            periodFrom = LocalDate.of(2023, 10, 1).toString,
-            periodTo = LocalDate.of(2023, 10, 31).toString,
+            periodKey = s"${lastYearShort}AJ",
+            periodFrom = LocalDate.of(lastYear, 10, 1).toString,
+            periodTo = LocalDate.of(lastYear, 10, 31).toString,
             msOfConsumption = "DE",
             totalVATAmountCorrectionGBP = BigDecimal(-1000.00),
             totalVATAmountCorrectionEUR = BigDecimal(-1100.41)
           ),
           EtmpVatReturnCorrection(
-            periodKey = "23AJ",
-            periodFrom = LocalDate.of(2023, 10, 1).toString,
-            periodTo = LocalDate.of(2023, 10, 31).toString,
+            periodKey = s"${lastYearShort}AJ",
+            periodFrom = LocalDate.of(lastYear, 10, 1).toString,
+            periodTo = LocalDate.of(lastYear, 10, 31).toString,
             msOfConsumption = "AT",
             totalVATAmountCorrectionGBP = BigDecimal(2000.00),
             totalVATAmountCorrectionEUR = BigDecimal(2100.41)
@@ -102,7 +105,7 @@ class EtmpControllerSpec extends AnyFreeSpec with Matchers {
           )
         ),
         totalVATAmountDueForAllMSGBP = BigDecimal(11366.43),
-        paymentReference = s"XI/IM9001234567/2023.M11"
+        paymentReference = s"XI/IM9001234567/$lastYear.M11"
       )
 
       val fakeRequestWithBody = fakeRequest.withHeaders(validFakeHeaders)
@@ -601,10 +604,10 @@ class EtmpControllerSpec extends AnyFreeSpec with Matchers {
 
     "must return OK with correct maximumCorrectionValue for various (iossNumber, country, period)" in {
       val testCases = Seq(
-        ("IM9001234567", "DE", "23AJ", BigDecimal(1469.13)),
-        ("IM9001234567", "DE", "23AK", BigDecimal(2469.13)),
-        ("IM9001234567", "FR", "23AJ", BigDecimal(1397.30)),
-        ("IM9001234567", "FR", "23AK", BigDecimal(2397.30)),
+        ("IM9001234567", "DE", s"${lastYearShort}AJ", BigDecimal(1469.13)),
+        ("IM9001234567", "DE", s"${lastYearShort}AK", BigDecimal(2469.13)),
+        ("IM9001234567", "FR", s"${lastYearShort}AJ", BigDecimal(1397.30)),
+        ("IM9001234567", "FR", s"${lastYearShort}AK", BigDecimal(2397.30)),
         ("IM9001233211", "DE", "23AJ", BigDecimal(3500.00)),
         ("IM9001233211", "FR", "23AJ", BigDecimal(4500.00)),
         ("IM9001234569", "DE", StubData.novemberLastYear, BigDecimal(2469.13)),

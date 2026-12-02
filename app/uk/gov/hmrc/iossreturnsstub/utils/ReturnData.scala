@@ -786,15 +786,17 @@ object ReturnData {
   }
 
 
-  def october2023Return: EtmpVatReturn = {
-    val referencePeriod = toReferencePeriod("23AJ")
+  def octoberLastYearReturn: EtmpVatReturn = {
+    val lastYearShort = LocalDate.now().minusYears(1).toString.substring(2, 4)
+    val lastYear = LocalDate.now().minusYears(1).getYear
+    val referencePeriod = toReferencePeriod(s"${lastYearShort}AJ")
 
     EtmpVatReturn(
       returnReference = s"XI/IM9001234567/$referencePeriod",
       returnVersion = LocalDateTime.of(2024, 1, 2, 0, 0, 0),
-      periodKey = "23AJ",
-      returnPeriodFrom = LocalDate.of(2023, 10, 1),
-      returnPeriodTo = LocalDate.of(2023, 10, 31),
+      periodKey = s"${lastYearShort}AJ",
+      returnPeriodFrom = LocalDate.of(lastYear, 10, 1),
+      returnPeriodTo = LocalDate.of(lastYear, 10, 31),
       goodsSupplied = Seq(
         EtmpVatReturnGoodsSupplied(
           msOfConsumption = "DE",
@@ -838,6 +840,8 @@ object ReturnData {
 
   def returnWithPositiveAndNegativeCorrections(period: String, returnStartDate: LocalDate, returnEndDate: LocalDate): EtmpVatReturn = {
     val referencePeriod = toReferencePeriod(period)
+    val lastYear = LocalDate.now().minusYears(1).getYear
+    val lastYearShort = LocalDate.now().minusYears(1).toString.substring(2, 4)
 
     EtmpVatReturn(
       returnReference = s"XI/IM9001234567/$referencePeriod",
@@ -858,17 +862,17 @@ object ReturnData {
       totalVATAmountPayableAllSpplied = BigDecimal(4866.43),
       correctionPreviousVATReturn = Seq(
         EtmpVatReturnCorrection(
-          periodKey = "23AJ",
-          periodFrom = LocalDate.of(2023, 10, 1).toString,
-          periodTo = LocalDate.of(2023, 10, 31).toString,
+          periodKey = s"${lastYearShort}AJ",
+          periodFrom = LocalDate.of(lastYear, 10, 1).toString,
+          periodTo = LocalDate.of(lastYear, 10, 31).toString,
           msOfConsumption = "DE",
           totalVATAmountCorrectionGBP = BigDecimal(-1000.00),
           totalVATAmountCorrectionEUR = BigDecimal(-1100.41)
         ),
         EtmpVatReturnCorrection(
-          periodKey = "23AJ",
-          periodFrom = LocalDate.of(2023, 10, 1).toString,
-          periodTo = LocalDate.of(2023, 10, 31).toString,
+          periodKey = s"${lastYearShort}AJ",
+          periodFrom = LocalDate.of(lastYear, 10, 1).toString,
+          periodTo = LocalDate.of(lastYear, 10, 31).toString,
           msOfConsumption = "AT",
           totalVATAmountCorrectionGBP = BigDecimal(2000.00),
           totalVATAmountCorrectionEUR = BigDecimal(2100.41)
