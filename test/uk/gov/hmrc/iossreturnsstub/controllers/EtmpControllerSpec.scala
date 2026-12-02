@@ -277,8 +277,8 @@ class EtmpControllerSpec extends AnyFreeSpec with Matchers {
     val regimeType = "IOSS"
     val obligationFulfilmentStatus = "O"
     val referenceNumber = "IM9001234567"
-    val firstDateOfYear = LocalDate.of(2021, 1, 1)
-    val lastDateOfYear = LocalDate.of(2021, 12, 31)
+    val firstDateOfYear = LocalDate.of(lastYear, 1, 1)
+    val lastDateOfYear = LocalDate.of(lastYear, 12, 31)
     val dateRange = ObligationsDateRange(firstDateOfYear, lastDateOfYear)
 
     val fakeRequest = FakeRequest(
@@ -298,15 +298,15 @@ class EtmpControllerSpec extends AnyFreeSpec with Matchers {
         obligationDetails = Seq(
           EtmpObligationDetails(
             status = EtmpObligationsFulfilmentStatus.Open,
-            periodKey = "23AL"
+            periodKey = s"${lastYearShort}AL"
           ),
           EtmpObligationDetails(
             status = EtmpObligationsFulfilmentStatus.Fulfilled,
-            periodKey = "23AK"
+            periodKey = s"${lastYearShort}AK"
           ),
           EtmpObligationDetails(
             status = EtmpObligationsFulfilmentStatus.Fulfilled,
-            periodKey = "23AJ"
+            periodKey = s"${lastYearShort}AJ"
           )
         )
       )))

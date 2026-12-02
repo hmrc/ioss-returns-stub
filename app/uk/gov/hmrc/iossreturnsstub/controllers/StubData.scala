@@ -65,6 +65,8 @@ object StubData {
   private val twoYearsAgoElevenMonths = getEtmpStringFromDate(LocalDate.now().minusYears(2).minusMonths(11))
   private val twoYearsAgoTenMonths = getEtmpStringFromDate(LocalDate.now().minusYears(2).minusMonths(10))
 
+  private val lastYearShort = LocalDate.now().minusYears(1).toString.substring(2, 4)
+
 
   val items = Seq(
     Item(
@@ -506,15 +508,15 @@ object StubData {
     obligationDetails = Seq(
       EtmpObligationDetails(
         status = EtmpObligationsFulfilmentStatus.Open,
-        periodKey = "23AL"
+        periodKey = s"${lastYearShort}AL"
       ),
       EtmpObligationDetails(
         status = EtmpObligationsFulfilmentStatus.Fulfilled,
-        periodKey = "23AK"
+        periodKey = s"${lastYearShort}AK"
       ),
       EtmpObligationDetails(
         status = EtmpObligationsFulfilmentStatus.Fulfilled,
-        periodKey = "23AJ"
+        periodKey = s"${lastYearShort}AJ"
       )
     )
   )))
