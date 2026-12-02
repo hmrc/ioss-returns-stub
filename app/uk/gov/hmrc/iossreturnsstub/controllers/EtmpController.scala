@@ -39,8 +39,8 @@ class EtmpController @Inject()(
 
   implicit val ec: ExecutionContext = cc.executionContext
 
-  val lastYear = LocalDate.now().minusYears(1).toString.substring(2, 4)
-  val twoYearsAgo = LocalDate.now().minusYears(2).toString.substring(2, 4)
+  private def lastYear = LocalDate.now().minusYears(1).toString.substring(2, 4)
+  private def twoYearsAgo = LocalDate.now().minusYears(2).toString.substring(2, 4)
 
   def getVatReturn(iossNumber: String, period: String): Action[AnyContent] = Action.async { implicit request =>
     logger.info(s"Here's the request: ${request} ${request.headers} ${request.body}")
