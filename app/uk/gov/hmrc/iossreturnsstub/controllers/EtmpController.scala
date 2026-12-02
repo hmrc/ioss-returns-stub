@@ -39,6 +39,9 @@ class EtmpController @Inject()(
 
   implicit val ec: ExecutionContext = cc.executionContext
 
+  private def lastYear = LocalDate.now().minusYears(1).toString.substring(2, 4)
+  private def twoYearsAgo = LocalDate.now().minusYears(2).toString.substring(2, 4)
+
   def getVatReturn(iossNumber: String, period: String): Action[AnyContent] = Action.async { implicit request =>
     logger.info(s"Here's the request: ${request} ${request.headers} ${request.body}")
 
@@ -52,16 +55,16 @@ class EtmpController @Inject()(
         case ("IM9009955555", _) => salesToEuNoCorrectionsReturnPartial(iossNumber, "24AB", LocalDate.of(2024, 2, 1), LocalDate.of(2024, 2, 11))
         case ("IM9005555555", _) => salesToEuWithPositiveCorrectionsReturn(iossNumber, period)
         case ("IM9006666666", _) => noSalesToEuWithPositiveAndNegativeCorrectionsReturn(iossNumber, period)
-        case ("IM9001233211", "23AJ") => correctionsScenarioOctoberReturn
-        case ("IM9001233211", "23AK") => correctionsScenarioNovemberReturn
-        case ("IM9001233211", "23AL") => correctionsScenarioDecemberReturn
+        case ("IM9001233211", s"${twoYearsAgo}AJ") => correctionsScenarioOctoberReturn
+        case ("IM9001233211", s"${twoYearsAgo}AK") => correctionsScenarioNovemberReturn
+        case ("IM9001233211", s"${twoYearsAgo}AL") => correctionsScenarioDecemberReturn
         case ("IM9001236667", "24AL") => December2024Returns
         case ("IM9001236667", "25AA") => January2025Returns
         case ("IM9001001001", "24AL") => NetpDecember2024
         case ("IM9001001001", "25AA") | ("IM9001144771", "25AA") | ("IM9001144884", "25AA") | ("IM9001236666", "25AA") => NetpJanuary2025
         case ("IM9001144771", "25AB") | ("IM9001144884", "25AB") => NetpFebruary2025
-        case ("IM9001234567", "23AJ") => october2023Return
-        case ("IM9001234567", "23AK") => returnWithPositiveAndNegativeCorrections("23AK", LocalDate.of(2023, 11, 1), LocalDate.of(2023, 11, 30))
+        case ("IM9001234567", s"${lastYear}AJ") => octoberLastYearReturn
+        case ("IM9001234567", s"${lastYear}AK") => returnWithPositiveAndNegativeCorrections( s"${lastYear}AK", LocalDate.now().minusYears(1).withMonth(11).withDayOfMonth(1), LocalDate.now().minusYears(1).withMonth(11).withDayOfMonth(30))
         case ("IM9008888882", "22AK") => returnWithPositiveAndNegativeCorrections("22AK", LocalDate.of(2022, 11, 1), LocalDate.of(2022, 11, 30))
         case ("IM9008888882", "22AL") => returnWithPositiveAndNegativeCorrections("22AL", LocalDate.of(2022, 12, 1), LocalDate.of(2022, 12, 31))
         case ("IM9006230000", _) | ("IM9004230000", _) | ("IM9007230005", _) | ("IM9007230004", _) | ("IM9007230002", _) | ("IM9007230001", _) => basicVatReturn(iossNumber, period)
@@ -139,12 +142,12 @@ class EtmpController @Inject()(
           case ("IM9001144777", "DE", "25AA") => BigDecimal(1000.00)
           case ("IM9001144777", "DE", "25AB") => BigDecimal(2000.00)
           case ("IM9001144777", "FR", "25AB") => BigDecimal(1500.00)
-          case ("IM9001234567", "DE", "23AJ") => BigDecimal(1469.13)
-          case ("IM9001234567", "DE", "23AK") => BigDecimal(2469.13)
-          case ("IM9001234567", "FR", "23AJ") => BigDecimal(1397.30)
-          case ("IM9001234567", "FR", "23AK") => BigDecimal(2397.30)
-          case ("IM9001233211", "DE", "23AJ") => BigDecimal(3500.00)
-          case ("IM9001233211", "FR", "23AJ") => BigDecimal(4500.00)
+          case ("IM9001234567", "DE", s"${lastYear}AJ") => BigDecimal(1469.13)
+          case ("IM9001234567", "DE", s"${lastYear}AK") => BigDecimal(2469.13)
+          case ("IM9001234567", "FR", s"${lastYear}AJ") => BigDecimal(1397.30)
+          case ("IM9001234567", "FR", s"${lastYear}AK") => BigDecimal(2397.30)
+          case ("IM9001233211", "DE", s"${twoYearsAgo}AJ") => BigDecimal(3500.00)
+          case ("IM9001233211", "FR", s"${twoYearsAgo}AJ") => BigDecimal(4500.00)
           case ("IM9001234569", "DE", StubData.novemberLastYear) => BigDecimal(2469.13)
           case ("IM9001234569", "FR", StubData.decemberTwoYearsAgo) => BigDecimal(2397.30)
           case _ => BigDecimal(0)

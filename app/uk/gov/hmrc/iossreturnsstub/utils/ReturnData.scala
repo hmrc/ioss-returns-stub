@@ -22,6 +22,9 @@ import java.time.{LocalDate, LocalDateTime, Month}
 
 object ReturnData {
 
+  val twoYearsAgoShort = LocalDate.now().minusYears(2).toString.substring(2, 4)
+  val twoYearsAgo = LocalDate.now().minusYears(2).getYear
+
   def standardVatReturn(iossNumber: String, period: String): EtmpVatReturn = {
     val referencePeriod = toReferencePeriod(period)
 
@@ -146,14 +149,14 @@ object ReturnData {
   }
 
   val correctionsScenarioOctoberReturn: EtmpVatReturn = {
-    val referencePeriod = toReferencePeriod("23AJ")
+    val referencePeriod = toReferencePeriod(s"${twoYearsAgoShort}AJ")
 
     EtmpVatReturn(
       returnReference = s"XI/IM9001233211/$referencePeriod",
-      returnVersion = LocalDateTime.of(2023, 11, 1, 0, 0, 0),
-      periodKey = "23AJ",
-      returnPeriodFrom = LocalDate.of(2023, 10, 1),
-      returnPeriodTo = LocalDate.of(2023, 10, 31),
+      returnVersion = LocalDateTime.of(twoYearsAgo, 11, 1, 0, 0, 0),
+      periodKey = s"${twoYearsAgoShort}AJ",
+      returnPeriodFrom = LocalDate.of(twoYearsAgo, 10, 1),
+      returnPeriodTo = LocalDate.of(twoYearsAgo, 10, 31),
       goodsSupplied = Seq(
         EtmpVatReturnGoodsSupplied(
           msOfConsumption = "DE",
@@ -401,31 +404,31 @@ object ReturnData {
   }
   
   val correctionsScenarioNovemberReturn: EtmpVatReturn = {
-    val referencePeriod = toReferencePeriod("23AK")
+    val referencePeriod = toReferencePeriod(s"${twoYearsAgoShort}AK")
 
     EtmpVatReturn(
       returnReference = s"XI/IM9001233211/$referencePeriod",
-      returnVersion = LocalDateTime.of(2023, 12, 1, 0, 0, 0),
-      periodKey = "23AK",
-      returnPeriodFrom = LocalDate.of(2023, 11, 1),
-      returnPeriodTo = LocalDate.of(2023, 11, 30),
+      returnVersion = LocalDateTime.of(twoYearsAgo, 12, 1, 0, 0, 0),
+      periodKey = s"${twoYearsAgoShort}AK",
+      returnPeriodFrom = LocalDate.of(twoYearsAgo, 11, 1),
+      returnPeriodTo = LocalDate.of(twoYearsAgo, 11, 30),
       goodsSupplied = Seq.empty,
       totalVATGoodsSuppliedGBP = BigDecimal(0.00),
       totalVATAmountPayable = BigDecimal(0.00),
       totalVATAmountPayableAllSpplied = BigDecimal(0.00),
       correctionPreviousVATReturn = Seq(
         EtmpVatReturnCorrection(
-          periodKey = "23AJ",
-          periodFrom = LocalDate.of(2023, 10, 1).toString,
-          periodTo = LocalDate.of(2023, 10, 31).toString,
+          periodKey = s"${twoYearsAgoShort}AJ",
+          periodFrom = LocalDate.of(twoYearsAgo, 10, 1).toString,
+          periodTo = LocalDate.of(twoYearsAgo, 10, 31).toString,
           msOfConsumption = "DE",
           totalVATAmountCorrectionGBP = BigDecimal(-1000.00),
           totalVATAmountCorrectionEUR = BigDecimal(-1000.00)
         ),
         EtmpVatReturnCorrection(
-          periodKey = "23AJ",
-          periodFrom = LocalDate.of(2023, 10, 1).toString,
-          periodTo = LocalDate.of(2023, 10, 31).toString,
+          periodKey = s"${twoYearsAgoShort}AJ",
+          periodFrom = LocalDate.of(twoYearsAgo, 10, 1).toString,
+          periodTo = LocalDate.of(twoYearsAgo, 10, 31).toString,
           msOfConsumption = "FR",
           totalVATAmountCorrectionGBP = BigDecimal(-500.00),
           totalVATAmountCorrectionEUR = BigDecimal(-500.00)
@@ -450,14 +453,14 @@ object ReturnData {
   }
 
   val correctionsScenarioDecemberReturn: EtmpVatReturn = {
-    val referencePeriod = toReferencePeriod("23AL")
+    val referencePeriod = toReferencePeriod(s"${twoYearsAgoShort}AL")
 
     EtmpVatReturn(
       returnReference = s"XI/IM9001233211/$referencePeriod",
-      returnVersion = LocalDateTime.of(2024, 1, 1, 0, 0, 0),
-      periodKey = "23AL",
-      returnPeriodFrom = LocalDate.of(2023, 12, 1),
-      returnPeriodTo = LocalDate.of(2023, 12, 31),
+      returnVersion = LocalDateTime.of(twoYearsAgo, 1, 1, 0, 0, 0),
+      periodKey = s"${twoYearsAgoShort}AL",
+      returnPeriodFrom = LocalDate.of(twoYearsAgo, 12, 1),
+      returnPeriodTo = LocalDate.of(twoYearsAgo, 12, 31),
       goodsSupplied = Seq(
         EtmpVatReturnGoodsSupplied(
           msOfConsumption = "FR",
@@ -471,25 +474,25 @@ object ReturnData {
       totalVATAmountPayableAllSpplied = BigDecimal(4000.00),
       correctionPreviousVATReturn = Seq(
         EtmpVatReturnCorrection(
-          periodKey = "23AJ",
-          periodFrom = LocalDate.of(2023, 10, 1).toString,
-          periodTo = LocalDate.of(2023, 10, 31).toString,
+          periodKey = s"${twoYearsAgoShort}AJ",
+          periodFrom = LocalDate.of(twoYearsAgo, 10, 1).toString,
+          periodTo = LocalDate.of(twoYearsAgo, 10, 31).toString,
           msOfConsumption = "DE",
           totalVATAmountCorrectionGBP = BigDecimal(-1500.00),
           totalVATAmountCorrectionEUR = BigDecimal(-1500.00)
         ),
         EtmpVatReturnCorrection(
-          periodKey = "23AJ",
-          periodFrom = LocalDate.of(2023, 10, 1).toString,
-          periodTo = LocalDate.of(2023, 10, 31).toString,
+          periodKey = s"${twoYearsAgoShort}AJ",
+          periodFrom = LocalDate.of(twoYearsAgo, 10, 1).toString,
+          periodTo = LocalDate.of(twoYearsAgo, 10, 31).toString,
           msOfConsumption = "FR",
           totalVATAmountCorrectionGBP = BigDecimal(1000.00),
           totalVATAmountCorrectionEUR = BigDecimal(1000.00)
         ),
         EtmpVatReturnCorrection(
-          periodKey = "23AK",
-          periodFrom = LocalDate.of(2023, 11, 1).toString,
-          periodTo = LocalDate.of(2023, 11, 30).toString,
+          periodKey = s"${twoYearsAgoShort}AK",
+          periodFrom = LocalDate.of(twoYearsAgo, 11, 1).toString,
+          periodTo = LocalDate.of(twoYearsAgo, 11, 30).toString,
           msOfConsumption = "DE",
           totalVATAmountCorrectionGBP = BigDecimal(854.25),
           totalVATAmountCorrectionEUR = BigDecimal(854.25)
@@ -786,15 +789,17 @@ object ReturnData {
   }
 
 
-  def october2023Return: EtmpVatReturn = {
-    val referencePeriod = toReferencePeriod("23AJ")
+  def octoberLastYearReturn: EtmpVatReturn = {
+    val lastYearShort = LocalDate.now().minusYears(1).toString.substring(2, 4)
+    val lastYear = LocalDate.now().minusYears(1).getYear
+    val referencePeriod = toReferencePeriod(s"${lastYearShort}AJ")
 
     EtmpVatReturn(
       returnReference = s"XI/IM9001234567/$referencePeriod",
       returnVersion = LocalDateTime.of(2024, 1, 2, 0, 0, 0),
-      periodKey = "23AJ",
-      returnPeriodFrom = LocalDate.of(2023, 10, 1),
-      returnPeriodTo = LocalDate.of(2023, 10, 31),
+      periodKey = s"${lastYearShort}AJ",
+      returnPeriodFrom = LocalDate.of(lastYear, 10, 1),
+      returnPeriodTo = LocalDate.of(lastYear, 10, 31),
       goodsSupplied = Seq(
         EtmpVatReturnGoodsSupplied(
           msOfConsumption = "DE",
@@ -838,6 +843,8 @@ object ReturnData {
 
   def returnWithPositiveAndNegativeCorrections(period: String, returnStartDate: LocalDate, returnEndDate: LocalDate): EtmpVatReturn = {
     val referencePeriod = toReferencePeriod(period)
+    val lastYear = LocalDate.now().minusYears(1).getYear
+    val lastYearShort = LocalDate.now().minusYears(1).toString.substring(2, 4)
 
     EtmpVatReturn(
       returnReference = s"XI/IM9001234567/$referencePeriod",
@@ -858,17 +865,17 @@ object ReturnData {
       totalVATAmountPayableAllSpplied = BigDecimal(4866.43),
       correctionPreviousVATReturn = Seq(
         EtmpVatReturnCorrection(
-          periodKey = "23AJ",
-          periodFrom = LocalDate.of(2023, 10, 1).toString,
-          periodTo = LocalDate.of(2023, 10, 31).toString,
+          periodKey = s"${lastYearShort}AJ",
+          periodFrom = LocalDate.of(lastYear, 10, 1).toString,
+          periodTo = LocalDate.of(lastYear, 10, 31).toString,
           msOfConsumption = "DE",
           totalVATAmountCorrectionGBP = BigDecimal(-1000.00),
           totalVATAmountCorrectionEUR = BigDecimal(-1100.41)
         ),
         EtmpVatReturnCorrection(
-          periodKey = "23AJ",
-          periodFrom = LocalDate.of(2023, 10, 1).toString,
-          periodTo = LocalDate.of(2023, 10, 31).toString,
+          periodKey = s"${lastYearShort}AJ",
+          periodFrom = LocalDate.of(lastYear, 10, 1).toString,
+          periodTo = LocalDate.of(lastYear, 10, 31).toString,
           msOfConsumption = "AT",
           totalVATAmountCorrectionGBP = BigDecimal(2000.00),
           totalVATAmountCorrectionEUR = BigDecimal(2100.41)
